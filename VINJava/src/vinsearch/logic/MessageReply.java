@@ -1,6 +1,4 @@
 package vinsearch.logic;
-import vinsearch.logic_classes.Reply;
-
 import java.util.LinkedHashMap;
 import java.util.Map;
 /** Error, clarification and unavailable responses contain a status and message only. */

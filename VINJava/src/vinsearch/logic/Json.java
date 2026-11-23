@@ -127,7 +127,13 @@ public final class Json {
                 while (i < s.length() && Character.isDigit(s.charAt(i))) i++;
             }
             String token = s.substring(start, i);
-            return fractional ? new java.math.BigDecimal(token) : Integer.valueOf(token);
+            if (fractional) return new java.math.BigDecimal(token);
+            try {
+                return Integer.valueOf(token);
+            } catch (NumberFormatException ex) {
+                // Дать DataStore возможность сообщить, в каком именно поле переполнение.
+                return new java.math.BigInteger(token);
+            }
         }
     }
 }

@@ -1,6 +1,4 @@
 package vinsearch.logic;
-import vinsearch.logic_classes.*;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -38,7 +36,20 @@ public final class DataStore {
         return List.copyOf(result);
     }
     private static String s(Map<String,Object> m, String k) { return (String)m.get(k); }
-    private static int n(Map<String,Object> m, String k) { return ((Number)m.get(k)).intValue(); }
+    /** Числовые поля по контракту JSON должны быть целыми и помещаться в int. */
+    private static int n(Map<String,Object> m, String k) {
+        Object value = m.get(k);
+        if (!(value instanceof Number)) {
+            throw new IllegalArgumentException("Поле '" + k + "' должно быть целым числом: " + value);
+        }
+        try {
+            // intValueExact отбрасывать дробную часть или переполнять int не позволит.
+            return new java.math.BigDecimal(value.toString()).intValueExact();
+        } catch (ArithmeticException | NumberFormatException ex) {
+            throw new IllegalArgumentException(
+                    "Поле '" + k + "' должно быть целым числом в диапазоне int: " + value, ex);
+        }
+    }
     private static boolean b(Map<String,Object> m, String k) { return Boolean.TRUE.equals(m.get(k)); }
     @SuppressWarnings("unchecked")
     public static DataStore load(Path path) throws IOException {

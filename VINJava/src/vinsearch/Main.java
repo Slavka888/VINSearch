@@ -4,9 +4,9 @@ import vinsearch.logic.*;
 
 import java.nio.file.Path;
 /** CLI compatible with Python's --request; extra --ranking switches the strategy. */
-public class Main {
+public final class Main {
     public static void main(String[] args) throws Exception {
-        String request = "R-001"; Path dataPath = Path.of("VINJava/data.json");
+        String request = "R-001"; Path dataPath = Path.of("data.json");
         String ranking = "price";
         for (int i = 0; i < args.length; i++) {
             switch (args[i]) {

@@ -1,6 +1,5 @@
 package vinsearch.logic;
 import vinsearch.interfaces.OfferSortRule;
-import vinsearch.logic_classes.Offer;
 
 import java.util.Comparator;
 /** Example of extension: prioritize delivery speed instead of price. */

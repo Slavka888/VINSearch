@@ -1,8 +1,5 @@
 package vinsearch.logic;
 import vinsearch.interfaces.OfferSortRule;
-import vinsearch.logic_classes.ReviewReply;
-import vinsearch.logic_classes.Supplier;
-import vinsearch.logic_classes.Vehicle;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -33,12 +30,16 @@ public final class RequestProcessor {
             if (customer.getCustomerId().equals(request.getCustomerId())) { customerExists = true; break; }
         }
         if (!customerExists) return new MessageReply("clarification", "покупатель не найден");
-        Vehicle vehicle = catalog.findVehicle(request.getVin().toUpperCase(Locale.ROOT));
+        // Проверка в Request допускает пробелы по краям. Используем те же нормализованные
+        // значения для поиска; исходный ввод покупателя остаётся в Request.
+        String normalizedVin = request.getVin().trim().toUpperCase(Locale.ROOT);
+        String normalizedGroup = request.getPartGroup().trim();
+        Vehicle vehicle = catalog.findVehicle(normalizedVin);
         if (vehicle == null) return new MessageReply("unavailable", "автомобиль по VIN не определен");
         if (!vehicle.getVehicleId().equals(request.getVehicleId())) {
             return new MessageReply("clarification", "VIN не соответствует автомобилю запроса");
         }
-        List<CompatiblePart> parts = catalog.findCompatibleParts(vehicle.getVehicleId(), request.getPartGroup());
+        List<CompatiblePart> parts = catalog.findCompatibleParts(vehicle.getVehicleId(), normalizedGroup);
         if (parts.isEmpty()) return new MessageReply("unavailable", "совместимые детали не найдены");
         List<Offer> ranked = offerRanker.rankOffers(parts, data.getOffers());
         List<CompatiblePart> selectedParts = parts;
@@ -65,7 +66,7 @@ public final class RequestProcessor {
             choice.put("checked_at", offer.getCheckedAt());
             choices.add(choice);
         }
-        return new ReviewReply(request.getVin(), choices,
+        return new ReviewReply(normalizedVin, choices,
                 "предложения подготовлены; применимость, цена и остаток требуют подтверждения менеджером");
     }
 }
