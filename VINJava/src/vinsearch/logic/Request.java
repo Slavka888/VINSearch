@@ -3,7 +3,6 @@ package vinsearch.logic;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Request: entity of the KT2 logical model; fields are encapsulated. */
 public final class Request {
     private final String requestId;
     private final String customerId;
@@ -28,7 +27,6 @@ public final class Request {
     public String getPartGroup() { return partGroup; }
     public String getReceivedAt() { return receivedAt; }
 
-    /** The same checks, message order, and VIN alphabet as Python check_request(). */
     public List<String> checkCompleteness() {
         List<String> errors = new ArrayList<>();
         if (customerId == null || customerId.isEmpty()) {
