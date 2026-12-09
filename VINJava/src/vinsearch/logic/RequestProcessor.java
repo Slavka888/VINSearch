@@ -36,7 +36,7 @@ public final class RequestProcessor {
         String normalizedGroup = request.getPartGroup().trim();
         Vehicle vehicle = catalog.findVehicle(normalizedVin);
         if (vehicle == null) return new MessageReply("unavailable", "автомобиль по VIN не определен");
-        if (!vehicle.getVehicleId().equals(request.getVehicleId())) {
+        if (request.getVehicleId() != null && !vehicle.getVehicleId().equals(request.getVehicleId())) {
             return new MessageReply("clarification", "VIN не соответствует автомобилю запроса");
         }
         List<CompatiblePart> parts = catalog.findCompatibleParts(vehicle.getVehicleId(), normalizedGroup);

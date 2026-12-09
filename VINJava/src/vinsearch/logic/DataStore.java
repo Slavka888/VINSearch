@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
-/** In-memory dataset loaded from the exact KT2 src/data.json, no database until KT4. */
+/** Immutable domain snapshot; JSON loader retained for KT3 regression tests. */
 public final class DataStore {
     private final List<Customer> customers;
     private final List<Vehicle> vehicles;
@@ -17,7 +17,7 @@ public final class DataStore {
     private final List<Supplier> suppliers;
     private final List<Offer> offers;
     private final List<Selection> selections;
-    private DataStore(Map<String,Object> m) {
+    public DataStore(Map<String,Object> m) {
         customers = items(m, "customers", o -> new Customer(s(o,"customer_id"),s(o,"name"),s(o,"contact")));
         vehicles = items(m, "vehicles", o -> new Vehicle(s(o,"vehicle_id"),s(o,"vin"),s(o,"make"),s(o,"model"),s(o,"configuration")));
         requests = items(m, "requests", o -> new Request(s(o,"request_id"),s(o,"customer_id"),s(o,"vehicle_id"),s(o,"vin"),s(o,"part_group"),s(o,"received_at")));
