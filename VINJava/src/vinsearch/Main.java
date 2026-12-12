@@ -33,7 +33,10 @@ public final class Main {
             Reply reply = new JdbcRequestService().process(request, rule);
             System.out.println(Json.stringify(reply.asMap()));
         } catch (SQLException e) {
-            System.err.println("Ошибка БД: " + e.getMessage());
+            System.err.println(
+                    "Ошибка БД (SQLState=" + e.getSQLState() + "): "
+                            + e.getMessage()
+            );
             System.exit(2);
         } catch (IllegalArgumentException e) {
             System.err.println(e.getMessage());
